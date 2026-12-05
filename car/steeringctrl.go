@@ -12,9 +12,8 @@ const (
 
 // Steering drives an SG90 servo with an angle in degrees.
 type Steering struct {
-	pwm   *machine.LEDCPWM
-	ch    uint8
-	angle float32
+	pwm *machine.LEDCPWM
+	ch  uint8
 }
 
 // NewSteering configures pwm at 50 Hz and attaches pin. pwm must not be shared
@@ -38,12 +37,7 @@ func (s *Steering) SetAngle(deg float32) {
 		deg = 0
 	}
 	deg = max(-90, min(90, deg))
-	s.angle = deg
 
 	pulseUs := servoCenterUs + deg/90*servoRangeUs
 	s.pwm.Set(s.ch, uint32(pulseUs/servoPeriodUs*float32(s.pwm.Top()+1)))
-}
-
-func (s *Steering) Angle() float32 {
-	return s.angle
 }

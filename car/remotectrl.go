@@ -45,7 +45,8 @@ func NewRemote(motor *Motor, steering *Steering, led machine.Pin) (*Remote, erro
 		r.connected = state.Connected
 		r.disconnected = !state.Connected
 		r.lastCmd = time.Now()
-		r.stop()
+		r.motor.SetThrottle(0)
+		r.steering.SetAngle(0)
 	})
 
 	adv := adapter.DefaultAdvertisement()
@@ -78,11 +79,6 @@ func (r *Remote) onWrite(_ bluetooth.Connection, _ int, value []byte) {
 	r.steering.SetAngle(float32(int8(value[1])) / 100 * 90)
 }
 
-func (r *Remote) stop() {
-	r.motor.SetThrottle(0)
-	r.steering.SetAngle(0)
-}
-
 // Run drives the LED and the failsafe; it never returns.
 func (r *Remote) Run() {
 	for tick := 0; ; tick++ {
@@ -98,9 +94,9 @@ func (r *Remote) Run() {
 				r.motor.SetThrottle(0)
 			}
 		} else {
-			r.led.Set(tick/5%2 == 0) // toggle every 500 ms
+			r.led.Set(tick/10%2 == 0) // toggle every 500 ms
 		}
-		time.Sleep(100 * time.Millisecond)
+		time.Sleep(50 * time.Millisecond)
 	}
 }
 

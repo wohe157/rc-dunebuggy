@@ -5,7 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-region=${AWS_REGION:-$(aws configure get region)}
+region=${AWS_REGION:-$(aws configure get region || true)}
+[[ -n $region ]] || { echo "No AWS region: set AWS_REGION or run 'aws configure set region <region>'" >&2; exit 1; }
 account=$(aws sts get-caller-identity --query Account --output text)
 bucket="rc-dunebuggy-$account-$region-an"   # account regional namespace naming
 

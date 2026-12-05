@@ -69,9 +69,7 @@ main {
 
 #warning {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   margin: 0;
   padding: 12px 16px;
   background: #8b1e1e;

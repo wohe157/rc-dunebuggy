@@ -101,7 +101,7 @@ Each write is 2 bytes: a signed throttle byte and a signed steering byte, both f
 
 ## Disclaimer
 
-This project was built with the help of an LLM (Claude), which assisted with writing code and documentation under my direction. Treat the code as a hobby project, not as production-grade or safety-critical software.
+This project was built with the help of an LLM (Claude), which assisted with writing code and documentation under my direction. It is not production-grade or safety-critical software.
 
 ## License
 
