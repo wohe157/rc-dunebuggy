@@ -69,7 +69,18 @@ cd remote
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000> (Web Bluetooth only works on `localhost` or HTTPS), click **Connect** and pick `rcdb`. To use it from a phone, host the folder on any HTTPS static host.
+Then open <http://localhost:8000> (Web Bluetooth only works on `localhost` or HTTPS), click **Connect** and pick `rcdb`.
+
+### Deploy the remote
+
+To use the remote from a phone, it needs to be served over HTTPS. `scripts/deploy-remote.sh` publishes `remote/` to a public S3 bucket in your AWS account:
+
+```sh
+aws login                    # once per session
+./scripts/deploy-remote.sh
+```
+
+On the first run it creates a bucket named `rc-dunebuggy-<account-id>-<region>-an`. Every run uploads the current `remote/` and prints the HTTPS URL to open.
 
 ## BLE protocol
 
