@@ -25,7 +25,7 @@ A small remote-controlled dune buggy built around an ESP32-C3 SuperMini, program
 |---|---|
 | ESP32-C3 SuperMini | Microcontroller with built-in BLE |
 | L9110S | H-bridge motor driver |
-| DC motor | Propulsion |
+| 2× DC motor | Propulsion |
 | SG90 micro servo (9 g) | Steering |
 | TP4056 | Battery charging |
 | MT3608 | Boost converter |
