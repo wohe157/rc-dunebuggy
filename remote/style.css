@@ -1,0 +1,97 @@
+:root {
+  --bg: #111;
+  --track: #2a2a2a;
+  --thumb: #ddd;
+  --text: #eee;
+  --ok: #2e9d4f;
+  --warn: #b8860b;
+  --off: #555;
+  --thumb-size: clamp(80px, 25vmin, 200px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+  touch-action: none;       /* no scrolling or zooming while driving */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+main {
+  height: 100vh;
+  height: 100dvh;   /* excludes mobile browser bars */
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+.slider {
+  position: relative;
+  background: var(--track);
+  border-radius: calc(var(--thumb-size) / 2);
+}
+/* Button at the top, steering centered: the empty rows keep them far apart. */
+.right {
+  width: 100%;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+}
+.right #connect { align-self: start; }
+
+/* Fill the available space: full height on the left, full column width on the right. */
+.slider.vertical   { width: var(--thumb-size); align-self: stretch; }
+.slider.horizontal { height: var(--thumb-size); width: 100%; }
+
+.thumb {
+  position: absolute;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: 50%;
+  background: var(--thumb);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s, top 0.15s;   /* spring back to center on release */
+}
+.slider.active .thumb { transition: none; }
+
+#warning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 12px 16px;
+  background: #8b1e1e;
+  text-align: center;
+  z-index: 1;
+}
+
+#connect {
+  min-width: 240px;
+  height: 56px;
+  padding: 0 32px;
+  border-radius: 999px;   /* pill */
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+  background: var(--off);
+  cursor: pointer;
+}
+#connect[data-state="available"]  { background: var(--warn); }
+#connect[data-state="connecting"] { background: var(--warn); opacity: 0.7; }
+#connect[data-state="connected"]  { background: var(--ok); }
+#connect[data-state="unsupported"] { cursor: not-allowed; }
