@@ -8,7 +8,7 @@ A small remote-controlled dune buggy built around an ESP32-C3 SuperMini, program
 
 ```
 ┌──────────────────────┐   Web Bluetooth (BLE)   ┌──────────────────────────┐
-│  remote/ (browser)   │ ──────────────────────▶ │  car/ (ESP32-C3, TinyGo) │
+│  remote/ (browser)   │ ──────────────────────> │  car/ (ESP32-C3, TinyGo) │
 │  sliders, arrow keys │  throttle + steering    │  motor + steering servo  │
 └──────────────────────┘      20× per second     └──────────────────────────┘
 ```
